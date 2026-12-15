@@ -67,6 +67,9 @@ print("""<html>
 <head>
   <title>Kerberos setup</title>
   <style>
+    html {
+        font-family: sans-serif;
+    }
     .error {
         border: 1px solid red;
         background-color: #FFF0F0;
