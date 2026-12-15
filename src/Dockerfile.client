@@ -5,16 +5,17 @@ RUN curl -LO https://github.com/mozilla/geckodriver/releases/download/v0.34.0/ge
 RUN tar xvzf geckodriver-v0.34.0-linux64.tar.gz && mv geckodriver /usr/local/bin/
 COPY init-data ipa-client-enroll populate-data-volume setup-authorized-keys /usr/sbin/
 
-COPY http-klist-kinit-kpasswd http-server /usr/local/bin/
+COPY http-klist-kinit-kpasswd http-cgi-wrapper /usr/local/bin/
 
 RUN sed -i 's/^#AddressFamily any/AddressFamily inet/' /etc/ssh/sshd_config
 
-COPY ipa-client-enroll.service populate-data-volume.service setup-authorized-keys.service http-server.service /usr/lib/systemd/system/
+COPY ipa-client-enroll.service populate-data-volume.service setup-authorized-keys.service http-server.socket /usr/lib/systemd/system/
+COPY http-server-connection.service /usr/lib/systemd/system/http-server@.service
 RUN ln -s /usr/lib/systemd/system/ipa-client-enroll.service /usr/lib/systemd/system/default.target.wants/
 RUN ln -s /usr/lib/systemd/system/sshd.service /usr/lib/systemd/system/default.target.wants/
 RUN ln -s /usr/lib/systemd/system/populate-data-volume.service /usr/lib/systemd/system/default.target.wants/
 RUN ln -s /usr/lib/systemd/system/setup-authorized-keys.service /usr/lib/systemd/system/default.target.wants/
-RUN ln -s /usr/lib/systemd/system/http-server.service /usr/lib/systemd/system/default.target.wants/
+RUN ln -s /usr/lib/systemd/system/http-server.socket /usr/lib/systemd/system/default.target.wants/
 COPY volume-data-list /etc/
 
 COPY firefox/firefox.cfg  /usr/lib64/firefox/

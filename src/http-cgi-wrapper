@@ -1,0 +1,31 @@
+#!/bin/bash
+
+set -eu
+shopt -s extglob
+
+read -r REQUEST_METHOD target _
+export REQUEST_METHOD
+export QUERY_STRING=
+[[ $target == *\?* ]] && QUERY_STRING=${target#*\?}
+
+len=0
+while IFS= read -r line; do
+	line=${line%$'\r'}
+	[[ -z $line ]] && break
+	v=${line#*:}
+	v=${v##+([[:space:]])}
+	case ${line,,} in
+		content-length:*)
+			len=$v
+		;;
+		content-type:*)
+			export CONTENT_TYPE=$v
+		;;
+	esac
+done
+export CONTENT_LENGTH=$len
+
+export GATEWAY_INTERFACE=CGI/1.1
+head -c "$len" \
+	| /usr/local/bin/http-klist-kinit-kpasswd \
+	| sed '1s/^Status: *\([0-9]*\).*/HTTP\/1.1 \1 \r\nConnection: close\r/'

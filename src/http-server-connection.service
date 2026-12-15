@@ -1,0 +1,9 @@
+[Unit]
+Description=HTTP connection handler for Kerberos operations via Web form
+
+[Service]
+User=developer
+ExecStart=/usr/local/bin/http-cgi-wrapper
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal+console
