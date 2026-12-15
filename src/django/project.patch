@@ -1,15 +1,16 @@
---- project/settings.py.orig	2026-08-11 07:29:52.000000000 +0000
-+++ project/settings.py	2026-08-11 07:39:49.637932021 +0000
-@@ -25,7 +25,7 @@
+--- project/settings.py.orig	2025-12-05 15:33:03.873308781 +0000
++++ project/settings.py	2025-12-05 16:19:28.617210612 +0000
+@@ -25,7 +25,8 @@
  # SECURITY WARNING: don't run with debug turned on in production!
  DEBUG = True
  
 -ALLOWED_HOSTS = []
 +ALLOWED_HOSTS = ['*']
++CSRF_TRUSTED_ORIGINS = ['https://www.example.test']
  
  
  # Application definition
-@@ -37,14 +37,21 @@
+@@ -37,14 +38,21 @@
      'django.contrib.sessions',
      'django.contrib.messages',
      'django.contrib.staticfiles',
@@ -31,7 +32,7 @@
      'django.contrib.messages.middleware.MessageMiddleware',
      'django.middleware.clickjacking.XFrameOptionsMiddleware',
  ]
-@@ -75,7 +82,7 @@
+@@ -75,7 +83,7 @@
  DATABASES = {
      'default': {
          'ENGINE': 'django.db.backends.sqlite3',
@@ -40,7 +41,7 @@
      }
  }
  
-@@ -108,6 +115,8 @@
+@@ -108,6 +116,8 @@
  
  USE_I18N = True
  
