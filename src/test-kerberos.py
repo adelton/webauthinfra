@@ -54,6 +54,14 @@ with Xvfb() as xvfb:
 	print(groups.text)
 	assert "ext:admins" in groups.text
 
+	logout = driver.find_element("xpath", "//*[self::a or self::button][contains(., 'logout')]")
+	logout.click()
+
+	WebDriverWait(driver, 15).until(expected_conditions.url_to_be("https://www.example.test/"))
+	title = driver.find_element("xpath", "//h1/a")
+	print(title.text)
+	assert "Not logged in" in title.text
+
 	driver.get("http://localhost")
 	assert "Kerberos setup" in driver.title
 	print("Submitting kdestroy")
