@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 
-# Copyright 2016--2019 Jan Pazdziora
+# Copyright 2016--2026 Jan Pazdziora
 #
 # Licensed under the Apache License, Version 2.0 (the "License").
 
@@ -118,7 +118,7 @@ if kinit_output:
     if kinit_status == None:
         pre = 'p'
     print("<%s class='%s'>%s</%s>" % (pre, result, escape(kinit_output), pre))
-    if kinit_status > 0:
+    if kinit_status is not None and kinit_status > 0:
         print("<p class='error'>kinit failed with exit status %s.</p>" % kinit_status)
 
 print("""
@@ -178,7 +178,7 @@ if kpasswd_output:
     if kpasswd_status == None:
         pre = 'p'
     print("<%s class='%s'>%s</%s>" % (pre, result, escape(kpasswd_output), pre))
-    if kpasswd_status > 0:
+    if kpasswd_status is not None and kpasswd_status > 0:
         print("<p>kpasswd failed with exit status %s.</p>" % kpasswd_status)
 
 print("""
