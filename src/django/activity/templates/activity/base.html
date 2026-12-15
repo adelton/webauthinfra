@@ -26,7 +26,7 @@
       {% if user.is_anonymous %}
       :: <a href="{% url 'login' %}">login</a>
       {% else %}
-      :: <a href="{% url 'logout' %}">logout</a>
+      :: <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<input type="hidden" name="next" value="/"/><button type="submit">logout</button></form>
       {% endif %}
 	:: <a href="/admin/">admin</a>
     </div>
