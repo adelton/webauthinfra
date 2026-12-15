@@ -31,7 +31,7 @@ done
 
 (
 set -x
-curl -o /tmp/otp-password -fs https://$IPA/pub/$HOSTNAME-otp
+curl -o /tmp/otp-password -fsS https://$IPA/pub/$HOSTNAME-otp
 ipa-client-install --server $IPA --domain $DOMAIN --password $( cat /tmp/otp-password ) --enable-dns-updates --no-ntp --no-nisdomain --no-ssh --no-sshd --no-sudo --no-dns-sshfp --unattended
 )
 

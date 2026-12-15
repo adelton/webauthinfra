@@ -30,7 +30,7 @@ done
 
 set -x
 
-curl -o /tmp/admin-password -fs http://ipa.example.test/pub/admin-password
+curl -o /tmp/admin-password -fsS http://ipa.example.test/pub/admin-password
 mkdir -p /var/www/html/pub
 
 ipsilon-client-install --openidc --openidc-idp-url https://idp.example.test/idp --auth-location /openidc --openidc-subject-type public
