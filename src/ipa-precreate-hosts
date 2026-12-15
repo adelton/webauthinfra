@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Copyright 2016--2018 Jan Pazdziora
+# Copyright 2016--2026 Jan Pazdziora
 #
 # Licensed under the Apache License, Version 2.0 (the "License").
 
@@ -28,6 +28,9 @@ if ! [ -f /data/allow_all_disabled ] ; then
 	)
 
 	ipa hbacrule-disable allow_all
+
+	# in the developer setup, we want to allow fast password changes
+	ipa pwpolicy-mod global_policy --minlife=0
 
 	touch /data/allow_all_disabled
 	)
