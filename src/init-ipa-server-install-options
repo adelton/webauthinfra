@@ -18,7 +18,7 @@ if [ "$HOSTNAME" != "$UNAME" -a "$HOSTNAME" == "${UNAME%%.*}" ] ; then
 fi
 
 DATA=/data
-if ! [ -f /etc/ipa/ca.crt -a -f $DATA/ipa-server-install-options ] ; then
+if ! [ -f /etc/ipa/ca.crt ] ; then
 	echo "Configuring $HOSTNAME ..."
 	openssl rand -base64 32 > $DATA/admin-password
 	openssl rand -base64 32 > $DATA/ds-master-password

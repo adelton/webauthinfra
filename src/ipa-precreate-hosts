@@ -14,6 +14,25 @@ if ! [ -f /data/allow_all_disabled ] ; then
 	kinit admin < /data/admin-password
 	(
 	set -x
+	if ! ipa idrange-find | grep '^ *First Posix ID of the range: 60001$' ; then
+		# this IPA server was not created with the --idstart 60001 we use
+		# presumably an upgrade from different setup
+		ipa idrange-find
+		ipa user-find
+		ipa user-show admin --all
+		ipa group-find
+
+		ipa user-mod admin --uid=60001 --gidnumber=60001
+
+		ipa idrange-add EXAMPLE.TEST_userns_range --type=ipa-local \
+			--base-id=60001 --range-size=1001 \
+			--rid-base=201000 --secondary-rid-base=100200000
+		ipactl restart		# so SID generation picks up the new range
+
+		ipa-replica-manage dnarange-set "$(hostname -f)" 60002-61001
+		ipa group-mod admins --gid=60001
+	fi
+
 	ipa hbacsvc-find webapp || ipa hbacsvc-add webapp
 	ipa hbacrule-find allow_webapp || (
 		ipa hbacrule-add allow_webapp --usercat=all --hostcat=all --desc='Allow access to webapp service.'

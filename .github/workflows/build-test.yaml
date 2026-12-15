@@ -10,6 +10,12 @@ on:
 jobs:
   test-docker-compose:
     runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        update-from:
+          - ""
+          - fedora-45-4.13.4
     steps:
       - uses: actions/checkout@v6
       - run: |
@@ -21,6 +27,13 @@ jobs:
       - run: docker compose version
       - run: make build
       - run: make build COMPOSE=docker-compose.yml.www-with-app
+      - run: |
+          docker pull "quay.io/freeipa/freeipa-server:data-$UPDATE_FROM"
+          docker run --rm --mount type=image,source=quay.io/freeipa/freeipa-server:data-$UPDATE_FROM,destination=/source -v $(pwd)/ipa-data:/data:Z busybox cp -a /source/. /data
+          echo Secret123 > ipa-data/admin-password
+        env:
+          UPDATE_FROM: ${{ matrix.update-from }}
+        if: ${{ matrix.update-from }}
       - run: make run
       - run: make test
       - run: make stop
