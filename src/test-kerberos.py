@@ -23,7 +23,7 @@ with Xvfb() as xvfb:
 	print(pre.text)
 
 	kinit_form = driver.find_element("xpath", "//form[input[@type = 'hidden'][@name = 'kinit']]")
-	kinit_form.find_element("id", "username").send_keys("admin")
+	kinit_form.find_element("id", "kinit_username").send_keys("admin")
 	kinit_form.find_element("id", "password").send_keys(argv[1])
 	print("Submitting kinit")
 	html = driver.find_element("xpath", "/html")

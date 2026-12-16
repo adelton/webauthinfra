@@ -128,8 +128,8 @@ print("""
 <form method="post" action="/">
 <input type="hidden" name="kinit" value="kinit"/>
 <p>
-<label for="username">User:</label>
-<input type="text" id="username" name="username" value="%s"/>
+<label for="kinit_username">User:</label>
+<input type="text" id="kinit_username" name="username" value="%s"/>
 </p>
 <p>
 <label for="password">Password:</label>
@@ -188,8 +188,8 @@ print("""
 <form method="post" action="/">
 <input type="hidden" name="kpasswd" value="kpasswd"/>
 <p>
-<label for="username">User:</label>
-<input type="text" id="username" name="username" value="%s"/>
+<label for="kpasswd_username">User:</label>
+<input type="text" id="kpasswd_username" name="username" value="%s"/>
 </p>
 <p>
 <label for="old_password">Old password:</label>
