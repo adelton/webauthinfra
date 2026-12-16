@@ -69,7 +69,19 @@ print("""<html>
   <style>
     html {
         font-family: sans-serif;
+        background: #F0F0F0;
     }
+    body {
+        margin: 2rem;
+        padding: 0 1rem;
+    }
+    h1 {
+        font-size: 1.6rem;
+    }
+    h2 {
+         font-size: 1.15rem;
+    }
+
     .error {
         border: 1px solid red;
         background-color: #FFF0F0;
@@ -79,12 +91,46 @@ print("""<html>
         background-color: #F0FFF0;
     }
     p.ok, p.error {
-	padding: 0.5ex 0.5em;
+        padding: 0.5ex 0.5em;
+    }
+
+    form {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 18rem);
+        gap: 0.5rem 1rem;
+        align-items: baseline;
+    }
+
+    section {
+        border: 1px solid grey;
+        border-radius: 6px;
+        margin: 0.7rem 0;
+        padding: 0.5rem 2rem;
+        background: white;
+    }
+    input, pre, p {
+        border-radius: 4px;
+        padding: 1ex 0.5em;
+    }
+    input {
+        border: 1px solid #A0C0D0;
+        font: inherit;
+    }
+    input[type=submit] {
+        grid-column: 1 / -1;            /* span both columns */
+        justify-self: start;
+        background: #2060FF;
+        color: white;
+        padding: 1ex 1rem;
+        font-weight: bold;
+    }
+    input[type=submit]:hover {
+        background: #1050E0;
     }
     pre {
-	border: 1px solid grey;
+        border: 1px solid grey;
         background-color: #F0F0F0;
-	padding: 0.5ex 0.5em;
+        overflow-x: auto;
     }
   </style>
 </head>
@@ -96,6 +142,7 @@ print("""
 """)
 
 print("""
+<section>
 <h2>Current credentials cache</h2>
 """)
 
@@ -105,11 +152,11 @@ print("<pre>%s</pre>" % (escape(klist_stdout + klist_stderr)))
 
 print("""
 <form method="get" action="/"><input type="submit" value="Refresh klist"/></form>
+</section>
 """)
 
-print("<hr/>")
-
 print("""
+<section>
 <h2>Run <tt>kinit</tt></h2>
 """)
 
@@ -127,23 +174,20 @@ if kinit_output:
 print("""
 <form method="post" action="/">
 <input type="hidden" name="kinit" value="kinit"/>
-<p>
+
 <label for="kinit_username">User:</label>
 <input type="text" id="kinit_username" name="username" value="%s"/>
-</p>
-<p>
+
 <label for="password">Password:</label>
 <input type="password" id="password" name="password"/>
-</p>
-<p>
+
 <input type="submit" name="kinit" value="Run kinit"/>
-</p>
 </form>
+</section>
 """ % escape(username or ''))
 
-print("<hr/>")
-
 print("""
+<section>
 <h2>Purge the credential cache with <tt>kdestroy -A</tt></h2>
 """)
 
@@ -161,15 +205,13 @@ if kdestroy_status != None:
 print("""
 <form method="post" action="/">
 <input type="hidden" name="kdestroy" value="kdestroy"/>
-<p>
 <input type="submit" name="kdestroy" value="Run kdestroy -A"/>
-</p>
 </form>
+</section>
 """)
 
-print("<hr/>")
-
 print("""
+<section>
 <h2>Change password with <tt>kpasswd</tt></h2>
 """)
 
@@ -187,22 +229,19 @@ if kpasswd_output:
 print("""
 <form method="post" action="/">
 <input type="hidden" name="kpasswd" value="kpasswd"/>
-<p>
+
 <label for="kpasswd_username">User:</label>
 <input type="text" id="kpasswd_username" name="username" value="%s"/>
-</p>
-<p>
+
 <label for="old_password">Old password:</label>
 <input type="password" id="old_password" name="old_password"/>
-</p>
-<p>
+
 <label for="new_password">New password:</label>
 <input type="password" id="new_password" name="new_password"/>
-</p>
-<p>
+
 <input type="submit" name="kpasswd" value="Run kpasswd"/>
-</p>
 </form>
+</section>
 """ % escape(username or ''))
 
 print("""
